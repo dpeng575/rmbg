@@ -1,0 +1,16 @@
+{
+  "name": "canvas-replica",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node scripts/run.mjs",
+    "test": "playwright test",
+    "report": "node scripts/build-report.mjs",
+    "source:check": "node scripts/source-check.mjs",
+    "fixtures": "node scripts/make-fixtures.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "pngjs": "^7.0.0"
+  }
+}
