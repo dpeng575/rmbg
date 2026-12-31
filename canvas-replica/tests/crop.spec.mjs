@@ -174,7 +174,7 @@ test('[CROP-09][REG-087] panning in crop mode keeps the crop box, pill and ruler
 // ---------------------------------------------------------------------------------------------------------
 // rotate ruler (imglarger)
 
-test('[CROP-10][REG-047][REG-082] rotate and zoom rulers are visible, inside the viewport and labelled', async ({ page }, testInfo) => {
+test('[CROP-10][REG-047][REG-072][REG-082] rotate and zoom rulers are visible, inside the viewport and labelled', async ({ page }, testInfo) => {
   const S = await openEditor(page, 'draft', testInfo, LIGHT);
   const vp = page.viewportSize();
   for (const [name, R, label] of [['rotate', D.rot, 'Rotate'], ['zoom', D.zoom, 'Zoom']]) {

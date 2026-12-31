@@ -11,6 +11,23 @@ pimg.app. Built in DONG-69. **Nothing here changes the site.**
 | Playwright cases (titles start with the spec / regression IDs) | `tests/*.spec.mjs` |
 | Baseline results | `baseline/` |
 
+## Regions
+
+| Region | Spec | Tests | Covers |
+|---|---|---|---|
+| Board | `spec/board.md` | `tests/board.spec.mjs` | "New board" blank page, frame, resize, remove (batch 1) |
+| Text | `spec/text.md` | `tests/text.spec.mjs` | text tool, editing, style bar (batch 1) |
+| Crop | `spec/crop.md` | `tests/crop.spec.mjs` | crop / rotate-to-fit, against imglarger (batch 1) |
+| Menu | `spec/menu.md` | `tests/menu.spec.mjs` | image context menu, phone toolbars (batch 1) |
+| Dock | `spec/dock.md` | `tests/dock.spec.mjs` | bottom toolbar, view bar, left rail, exports (batch 2) |
+| Panel | `spec/panel.md` | `tests/panel.spec.mjs` | right settings panel / phone bottom sheet (batch 2) |
+| Merge | `spec/merge.md` | `tests/merge.spec.mjs` | merging 2–9 pictures, gap, border, background (batch 2) |
+| AI | `spec/ai.md` | `tests/ai.spec.mjs` | Nano Banana panel, cutout, command box (Q2), "New" badge (Q3) (batch 2) |
+| Popups | `spec/popup.md` | `tests/popup.spec.mjs` | size presets, Done / download, Adjust each picture, Shortcuts (batch 2) |
+| Dialogs | `spec/dialogs.md` | `tests/dialogs.spec.mjs` | the four dialogs behind the image menu (Q1) (batch 2) |
+| Canvas | `spec/canvas.md` | `tests/canvas.spec.mjs` | add, zoom, pan, select, snap, marquee, keyboard, canvas menu, autosave (batch 2) |
+| Console | n/a | `tests/console.spec.mjs` | zero console errors on the draft |
+
 ## Run
 
 ```bash
@@ -25,7 +42,8 @@ and landscape 844×390 DPR2, with real CDP touch), then writes:
 
 - `out/report.html`: pass/fail per test and project, error text, failure screenshots, and side-by-side images
   (left = pimg / imglarger, right = draft)
-- `out/report-bundle.zip`: the same report with downscaled images, small enough to attach to an issue
+- `out/report-bundle.zip`: the same report with downscaled images. `node scripts/bundle-report.mjs 640 --compare-only`
+  keeps only the side-by-side images (about 9 MB for a full run), small enough to attach to an issue
 
 Useful variants:
 
