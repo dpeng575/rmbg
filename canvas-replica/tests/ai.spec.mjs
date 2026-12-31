@@ -288,7 +288,7 @@ test('[REG-077] AI panel and dialog are not covered by the top toolbar', async (
   expect(recordConsole(gate(errors)), 'console errors').toEqual([]);
 });
 
-test('[AI-28][AI-11][REG-004] free-generation hint is prominent and next to the run button', async ({ page }, testInfo) => {
+test('[AI-28][AI-11][REG-004] free-generation hint as pimg: grey 12.5 px bold, no background, next to the run button', async ({ page }, testInfo) => {
   const { errors } = await openPanelFromRail(page, testInfo);
   await page.waitForTimeout(1500); // quota call
   const f = await box(page, u.panelFree), run = await box(page, u.panelRun);
@@ -296,8 +296,11 @@ test('[AI-28][AI-11][REG-004] free-generation hint is prominent and next to the 
   const css = await page.evaluate((s) => { const c = getComputedStyle(document.querySelector(s)); return { fs: parseFloat(c.fontSize), fw: +c.fontWeight, text: document.querySelector(s).innerText.trim(), color: c.color, bg: c.backgroundColor }; }, u.panelFree);
   testInfo.annotations.push({ type: 'free-hint', description: JSON.stringify(css) });
   expect(css.text, 'mentions free tries').toMatch(/free/i);
-  expect(css.fs, 'font-size ≥ 12 px').toBeGreaterThanOrEqual(12);
-  expect(css.fw, 'bold (≥ 700)').toBeGreaterThanOrEqual(700);
+  // REG-004 decided 12-31: copy pimg (L3717-L3725, css 640): 12.5 px / 700, var(--ink2) #6B6283, no background
+  expect(Math.abs(css.fs - 12.5), `font-size 12.5 px (got ${css.fs})`).toBeLessThanOrEqual(0.5);
+  expect(css.fw, 'font-weight 700').toBe(700);
+  expect(css.color, 'colour #6B6283 like pimg').toBe('rgb(107, 98, 131)');
+  expect(css.bg, 'no background like pimg').toMatch(/^(transparent|rgba\(0, 0, 0, 0\))$/);
   expect(f.x >= run.right - 2 && overlapY(f, run) > 0, `hint right of the run button: hint ${JSON.stringify(f)} run ${JSON.stringify(run)}`).toBe(true);
   if (VPKEY(testInfo) !== '844x390') expect(f.bottom, 'visible without scrolling').toBeLessThanOrEqual(page.viewportSize().height);
   expect(recordConsole(gate(errors)), 'console errors').toEqual([]);

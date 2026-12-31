@@ -249,8 +249,8 @@
 - Target is production v34. No draft preview link was available on 12-31. Batch 1 files (board / text / crop / menu) were run on 12-30 and REG-090 re-run on 12-31. Batch 2 files (dock / panel / merge / ai / popup / dialogs / canvas) were run on 12-31.
 - `[BOARD-16][REG-090]`: the draft does remove the board and keep its pictures (toast "Board removed (the pictures on it stay)"). The test still fails because the draft draws a dashed document frame around every picture (see `[CANVAS-01]` / REG-036), which the board-frame detector picks up. It passes on pimg.
 - `[PANEL-03][REG-001]`: dong peng's REG-001 (header always pinned) overrides pimg here, so this test fails on pimg too by design. Same for `[REG-071]` (D1 blue) in the canvas file.
-- REG-004 ("green" free-tries hint): current pimg shows the hint as grey text. The test checks size, weight and position; see `spec/ai.md`.
-- REG-024 page scroll lock: pimg itself does not lock the page behind the Done popup. The test follows dong peng's request.
+- REG-004: decided 12-31 to copy pimg (grey 12.5 px / 700, no background). This run used the earlier size/position check; the stricter test is in the PR.
+- REG-024 page scroll lock: pimg itself does not lock the page; dong peng decided 12-31 to keep the lock (D8 in `spec/deviations.md`).
 - `dialogs`: v34 has none of the four Q1 dialog rows, so all 22 dialog tests fail with "row not found" (they pass 22/22 on pimg at desktop and phone).
 - `ai` AI-20 / AI-21 (several job cards, Nano Banana result placement) are specced from source only: checking them would require a paid generation.
 - Several tests fail on 844×390 landscape because the draft fits pictures under its floating bars. Frames and handles there can only be judged after that is fixed.

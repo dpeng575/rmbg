@@ -1,6 +1,6 @@
 # Intentional deviations from pimg.app
 
-**Status: CONFIRMED by dong peng on DONG-62, 2026-12-31** (D1-D6 accepted unchanged; Q1-Q3 answered "build it", so they are 1:1 items, not deviations. A proposed D7 "deleting a board deletes its pictures" was rejected: board delete follows pimg, see REG-090).
+**Status: CONFIRMED by dong peng on DONG-62, 2026-12-31** (D1-D6 accepted unchanged; Q1-Q3 answered "build it", so they are 1:1 items, not deviations. A proposed D7 "deleting a board deletes its pictures" was rejected: board delete follows pimg, see REG-090). D8 (Done popup page lock, REG-024) added 12-31 on dong peng's decision on DONG-69.
 
 Everything not listed here is copied 1:1 from pimg.app (source snapshot in `spec/README.md`). If the original has
 something that is not built yet, or the draft has something the original does not, and neither appears on this list,
@@ -14,6 +14,7 @@ it is a defect. Agents do not add features. Anything new goes onto this list fir
 | D4 | AI result placement | Result replaces / overlays the original | AI (Nano Banana) results are placed **to the right of** the original | 12-23 | 01a29eb5 · 12-23 |
 | D5 | Language | Multi-language (en / zh / ja / ko) | **English only** UI. No Chinese text anywhere in the UI | standing rule on DONG-62 | DONG-62 description |
 | D6 | Backend | pimg's own API | **Our own backend (Kie)** for AI; credits/pricing are ours. UI flows copy pimg | standing rule | DONG-62 description |
+| D8 | Done popup page lock (REG-024) | Page behind the Done / download popup still scrolls (wheel over `.pc-res` scrolls the home page) | **Page scroll is locked** while the popup is open (wheel, touch swipe). Popup look otherwise 1:1 | 12-31 | DONG-69 comment 01a2ce77 · 12-31 (按我的要求做); request 01a27f70 · 12-16 |
 
 
 ## Decided: copy 1:1 from pimg (formerly open questions)

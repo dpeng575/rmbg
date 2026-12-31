@@ -15,7 +15,7 @@ every future round must pass, and each line maps to at least one Playwright case
 | REG-001 | panel | Open right panel, scroll its content | Header tabs stay pinned at top; nothing scrolls visibly behind/above the tabs; header area has opaque background and top padding | ×7 | 01a2748f · 12-14; 01a28dbf · 12-19; 01a28dbf · 12-19 (2nd); 01a28dbf · 12-20; 01a28dbf · 12-20 (2nd); 01a2b10c · 12-26; 01a2b681 · 12-27 | 2 |
 | REG-002 | panel | Look at section blocks in right panel | No boxed borders around sections; sections separated by a divider line only | ×2 | 01a2748f · 12-14; 01a27f70 · 12-17 ("分割线有问题") | 2 |
 | REG-003 | popup | Open a popup with long content, scroll | Title and close button stay pinned at top | ×1 | 01a2748f · 12-14 | 2 |
-| REG-004 | ai | Open AI panel | "1 free generation per day" hint is prominent (green background like pimg) | ×2 | 01a2748f · 12-14; 01a27f70 · 12-19 | 2 |
+| REG-004 | ai | Open AI panel | "1 free generation per day" hint **as pimg**: right of the run button, 12.5 px / 700, grey `#6B6283`, no background (dong peng 12-31: 按pimg的做法) | ×2 | 01a2748f · 12-14; 01a27f70 · 12-19 | 2 |
 | REG-005 | panel | Right panel tabs | Only the tabs pimg has (Merge / Batch; text editor has no tabs); no invented Layout panel or extra top hint/button | ×3 | 01a2748f · 12-14; 01a2748f · 12-15; 01a28dbf · 12-19 | 2 |
 | REG-006 | panel | Right panel at 390×844 | Panel width matches pimg; content has inner padding; does not cover most of the canvas | ×1 | 01a2748f · 12-15 | 2 |
 | REG-007 | ai | AI panel, model buttons | Model choices on one row; panel height fits content; bottom button visible on laptop and phone; max height = canvas height on phones | ×2 | 01a2748f · 12-15; 01a27a99 · 12-15 | 2 |
@@ -35,7 +35,7 @@ every future round must pass, and each line maps to at least one Playwright case
 | REG-021 | popup | Size-presets popup | Two-column layout with search at the top, like pimg | ×1 | 01a27f70 · 12-16 | 2 |
 | REG-022 | crop | Crop mode, hover a crop handle | Cursor becomes a resize cursor (nwse/nesw/ns/ew), not move | ×2 | 01a27f70 · 12-16; 01a27f70 · 12-19 | 1 |
 | REG-023 | canvas | Select different images | Selection frame style identical for every image (white handles) | ×1 | 01a27f70 · 12-16 | 2 |
-| REG-024 | popup | Open export/download popup | Readable font size, enough spacing, proper download button; page scroll locked while open; as pimg | ×1 | 01a27f70 · 12-16 | 2 |
+| REG-024 | popup | Open export/download popup | Readable font size, enough spacing, proper download button; **page scroll locked while open** (dong peng 12-31: 按我的要求做, D8 in `spec/deviations.md`, pimg does not lock); rest as pimg | ×1 | 01a27f70 · 12-16 | 2 |
 | REG-025 | batch | Batch → per-image adjustment | Per-image adjustment works | ×1 | 01a27f70 · 12-16 | 2 |
 | REG-026 | merge | Merge selected, pick Background swatch | Changes the merged image's background, not the canvas | ×3 | 01a27f70 · 12-16; 01a27f70 · 12-19; 01a27f70 · 12-19 (2nd) | 2 |
 | REG-027 | merge | Merge, drag Gap slider | Gap works; slider thumb drags smoothly (not click-only) | ×2 | 01a27f70 · 12-16; 01a27f70 · 12-17 | 2 |
