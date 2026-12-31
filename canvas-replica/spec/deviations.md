@@ -23,6 +23,6 @@ exactly as pimg does, and a missing one is a defect.
 
 | # | Item | Spec |
 |---|---|---|
-| Q1 | Image menu rows *Crop to a size (Instagram, passport…)*, *Straighten (fix perspective)…*, *Split into pieces* › (six layouts). *Passport photo sheet (4 × 6, A4)…* sits in the same menu and was never a deviation, so it is 1:1 too | `spec/menu.md` MENU-02, MENU-07; the dialogs behind the rows are specced in batch 2 |
-| Q2 | Top-bar natural-language command box ("Tell Pimg.app what to do…") | batch 2 (top bar). Runs on our backend (D6); needs a model call per command, so its cost is listed when the spec is written |
-| Q3 | "New" badge on the left toolbar's AI button | batch 2 (left toolbar) |
+| Q1 | Image menu rows *Crop to a size (Instagram, passport…)*, *Straighten (fix perspective)…*, *Split into pieces* › (six layouts). *Passport photo sheet (4 × 6, A4)…* sits in the same menu and was never a deviation, so it is 1:1 too | `spec/menu.md` MENU-02, MENU-07; dialogs in `spec/dialogs.md` |
+| Q2 | Top-bar natural-language command box ("Tell Pimg.app what to do…") | `spec/ai.md`. pimg parses each line **in the browser** with rules (engine L3785-4050, no model call), so a parsed command costs nothing. Only a line it cannot read is offered to Nano Banana 3, and only if the user accepts: that costs one image generation on our backend (D6) |
+| Q3 | "New" badge on the left toolbar's AI button | `spec/ai.md` |

@@ -14,9 +14,26 @@ The written spec of the original (pimg.app) that the draft canvas copies. Everyt
 | `tests/<region>.spec.mjs` | Playwright cases. Titles start with the spec/regression ID |
 | `baseline/<date>-<target>.md` | failure list of a baseline run |
 
+## Regions
+
+| Region | Spec | Tests | Covers |
+|---|---|---|---|
+| Board | `board.md` | `../tests/board.spec.mjs` | "New board" blank page, frame, resize, remove (batch 1) |
+| Text | `text.md` | `../tests/text.spec.mjs` | text tool, editing, style bar (batch 1) |
+| Crop | `crop.md` | `../tests/crop.spec.mjs` | crop / rotate-to-fit, against imglarger (batch 1) |
+| Menu | `menu.md` | `../tests/menu.spec.mjs` | image context menu, phone toolbars (batch 1) |
+| Dock | `dock.md` | `../tests/dock.spec.mjs` | bottom toolbar, view bar, left rail, exports (batch 2) |
+| Panel | `panel.md` | `../tests/panel.spec.mjs` | right settings panel / phone bottom sheet (batch 2) |
+| Merge | `merge.md` | `../tests/merge.spec.mjs` | merging 2–9 pictures, gap, border, background (batch 2) |
+| AI | `ai.md` | `../tests/ai.spec.mjs` | Nano Banana panel, cutout, command box (Q2), "New" badge (Q3) (batch 2) |
+| Popups | `popup.md` | `../tests/popup.spec.mjs` | size presets, Done / download, Adjust each picture, Shortcuts (batch 2) |
+| Dialogs | `dialogs.md` | `../tests/dialogs.spec.mjs` | the four dialogs behind the image menu (Q1) (batch 2) |
+| Canvas | `canvas.md` | `../tests/canvas.spec.mjs` | add, zoom, pan, select, snap, marquee, keyboard, canvas menu, autosave (batch 2) |
+| Console | n/a | `../tests/console.spec.mjs` | zero console errors on the draft |
+
 ## IDs
 
-- Spec items: `BOARD-01`, `TEXT-01`, `CROP-01`, `MENU-01` … (one per control or interaction row)
+- Spec items: `BOARD-01`, `TEXT-01`, `CROP-01`, `MENU-01`, `DOCK-01`, `PANEL-01`, `MERGE-01`, `AI-01`, `POPUP-01`, `DLG-01`, `CANVAS-01` … (one per control or interaction row)
 - Regression items: `REG-001` … (see `regressions.md`)
 - A test title always starts with the IDs it covers, e.g. `[BOARD-07][REG-041] dragging a board does not draw a marquee`.
 
