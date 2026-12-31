@@ -1,11 +1,13 @@
 // out/report.html + every image it shows → out/report-bundle.zip (images downscaled to ≤ MAXW px wide),
-// small enough to attach to an issue. Usage: node scripts/bundle-report.mjs [MAXW=900]
+// small enough to attach to an issue. Usage: node scripts/bundle-report.mjs [MAXW=900] [--compare-only]
+// --compare-only keeps only the side-by-side images (failure screenshots are left out of the zip).
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { PNG } from 'pngjs';
 
-const MAXW = Number(process.argv[2] || 900);
+const MAXW = Number(process.argv.slice(2).find((a) => /^\d+$/.test(a)) || 900);
+const COMPARE_ONLY = process.argv.includes('--compare-only');
 const OUT = path.resolve('out'), B = path.join(OUT, 'bundle');
 fs.rmSync(B, { recursive: true, force: true });
 fs.mkdirSync(path.join(B, 'img'), { recursive: true });
@@ -30,6 +32,9 @@ function shrink(src, dst) {
 
 let html = fs.readFileSync(path.join(OUT, 'report.html'), 'utf8');
 const map = new Map();
+const notCompare = (rel) => !/\/attachments\/compare-|^compare\//.test(rel);
+if (COMPARE_ONLY) html = html.replace(/<a[^>]*href="([^"]+\.png)"[^>]*>\s*<img[^>]*>\s*<\/a>|<img[^>]*src="([^"]+\.png)"[^>]*>/g,
+  (m, a, b) => (notCompare(a || b) ? '<span class="muted">[screenshot: full report only]</span>' : m));
 html = html.replace(/(src|href)="((?:artifacts|compare)[^"]+\.png)"/g, (m, attr, rel) => {
   if (!map.has(rel)) {
     const name = `img/${String(map.size).padStart(4, '0')}.png`;

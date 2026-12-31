@@ -1,32 +1,20 @@
-// out/results.json (Playwright JSON reporter) → out/report.html
+// out/results*.json (Playwright JSON reporter, one file per run or chunk) → out/report.html
 import fs from 'node:fs';
 import path from 'node:path';
 import { IGNORED } from '../lib/console.mjs';
+import { loadResults } from '../lib/results.mjs';
 
 const OUT = path.resolve('out');
-// every out/results*.json (one per run; chunked runs write results-<chunk>.json)
-const results = fs.readdirSync(OUT).filter((f) => /^results.*\.json$/.test(f)).map((f) => JSON.parse(fs.readFileSync(path.join(OUT, f), 'utf8')));
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const strip = (s) => String(s ?? '').replace(/\x1b\[[0-9;]*m/g, '');
-
-const rows = [];
-(function walk(suites, file) {
-  for (const s of suites || []) {
-    const f = s.file || file;
-    for (const spec of s.specs || []) for (const t of spec.tests || []) {
-      const r = t.results[t.results.length - 1] || {};
-      rows.push({
-        file: f, title: spec.title, project: t.projectName,
-        status: r.status === 'passed' ? 'pass' : r.status === 'skipped' ? 'skip' : 'fail',
-        error: strip(r.error?.message || '').split('\n').slice(0, 8).join('\n'),
-        console: [...(t.annotations || []), ...(r.annotations || [])].filter((a) => a.type === 'console-errors').map((a) => a.description).join('\n'),
-        skip: (t.annotations || []).filter((a) => a.type === 'skip').map((a) => a.description).join('; '),
-        images: (r.attachments || []).filter((a) => a.contentType === 'image/png' && a.path).map((a) => ({ name: a.name, rel: path.relative(OUT, a.path) })),
-      });
-    }
-    walk(s.suites, f);
-  }
-})(results.flatMap((r) => r.suites));
+const rows = loadResults(OUT).map(({ file, title, project, test: t, result: r }) => ({
+  file, title, project,
+  status: r.status === 'passed' ? 'pass' : r.status === 'skipped' ? 'skip' : 'fail',
+  error: strip(r.error?.message || '').split('\n').slice(0, 8).join('\n'),
+  console: [...(t.annotations || []), ...(r.annotations || [])].filter((a) => a.type === 'console-errors').map((a) => a.description).join('\n'),
+  skip: (t.annotations || []).filter((a) => a.type === 'skip').map((a) => a.description).join('; '),
+  images: (r.attachments || []).filter((a) => a.contentType === 'image/png' && a.path).map((a) => ({ name: a.name, rel: path.relative(OUT, a.path) })),
+}));
 
 const count = (st) => rows.filter((r) => r.status === st).length;
 const projects = [...new Set(rows.map((r) => r.project))];
