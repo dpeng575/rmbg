@@ -145,7 +145,7 @@ test('[MENU-07] Split into pieces submenu: six layouts', async ({ page }, testIn
   const touch = isTouch(testInfo);
   await H.openImageMenu(page, S.ui, touch);
   const b = await H.rowBox(page, S.ui, 'Split into pieces');
-  expect(b, 'row "Split into pieces" exists (pimg L1558; open question Q1)').not.toBeNull();
+  expect(b, 'row "Split into pieces" exists (pimg L1558; Q1, decided: build)').not.toBeNull();
   const sub = await openSub(S, 'Split into pieces', touch);
   expect(sub).not.toBeNull();
   expect(sub.rows.map((r) => r.t)).toEqual(H.PIMG_SPLIT_SUB);

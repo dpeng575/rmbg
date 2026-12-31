@@ -5,8 +5,8 @@ in-place expansion), plus which toolbars/panels a phone shows by default and aft
 Everything here is 1:1 with pimg unless `deviations.md` says otherwise. Relevant deviations: **D1** (the hover/open
 row tint `--pink2` and the `is-on` pink become the brand blue tint), **D2** (the draft may add the local
 *Remove background* action; it must be the first item of the selected-image menu/toolbar), **D5** (English only),
-**Q1** (pimg's *Crop to a size*, *Passport photo sheet*, *Straighten*, *Split into pieces* are open questions:
-until dong peng decides, they are part of the 1:1 list).
+**Q1** (pimg's *Crop to a size*, *Passport photo sheet*, *Straighten*, *Split into pieces*: dong peng decided on
+2026-12-31 to build them, so they are 1:1 items).
 
 ## Source
 
@@ -105,7 +105,7 @@ Computed on pimg (Chromium, 1440x900 / 390x844):
 Seen on `https://switchbg.com/combine-images` (production v34, same engine family) on 2026-12-30:
 
 - Item order differs: *Nano Banana 3 AI* is the first row (pimg: after *Copy image* / *Download as PNG* and a separator).
-- Missing rows: *Crop to a size…*, *Passport photo sheet…*, *Straighten (fix perspective)…*, *Split into pieces* (Q1, still 1:1 until decided).
+- Missing rows: *Crop to a size…*, *Passport photo sheet…*, *Straighten (fix perspective)…*, *Split into pieces* (Q1: decided 12-31, must be built).
 - No row icons at all (pimg: 18px icon on every row).
 - Rows are 34px / 13.5px / 600 on every width (pimg 36px desktop, 42px phone); shortcut hints are grey chips (pimg: plain text).
 - Desktop: menu gets a max-height and is clamped above the dock (pimg: no max-height, may overlap the dock).

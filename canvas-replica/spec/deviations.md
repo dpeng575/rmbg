@@ -1,6 +1,6 @@
 # Intentional deviations from pimg.app
 
-**Status: DRAFT. Waiting for dong peng to confirm on DONG-62.**
+**Status: CONFIRMED by dong peng on DONG-62, 2026-12-31** (D1-D6 accepted unchanged; Q1-Q3 answered "build it", so they are 1:1 items, not deviations; D7 added from REG-090).
 
 Everything not listed here is copied 1:1 from pimg.app (source snapshot in `spec/README.md`). If the original has
 something that is not built yet, or the draft has something the original does not, and neither appears on this list,
@@ -15,12 +15,15 @@ it is a defect. Agents do not add features. Anything new goes onto this list fir
 | D5 | Language | Multi-language (en / zh / ja / ko) | **English only** UI. No Chinese text anywhere in the UI | standing rule on DONG-62 | DONG-62 description |
 | D6 | Backend | pimg's own API | **Our own backend (Kie)** for AI; credits/pricing are ours. UI flows copy pimg | standing rule | DONG-62 description |
 
-## Open questions for dong peng (not decided, so currently 1:1 with pimg)
+| D7 | Delete board | Deletes the board only; the pictures on it stay (toast `Board removed (the pictures on it stay)…`) | Deleting a board **also deletes the pictures on it**. Ctrl+Z restores board and pictures together. See `spec/board.md` BOARD-16, REG-090 | 12-27 | 01a2b681 · 12-27 |
 
-These came up in the threads but were never settled. Until dong peng decides, the draft must copy pimg:
+## Decided: copy 1:1 from pimg (formerly open questions)
 
-| # | Question | Source |
+dong peng answered all three on DONG-62 (2026-12-31, "要做"). They are **not** deviations: the draft must build them
+exactly as pimg does, and a missing one is a defect.
+
+| # | Item | Spec |
 |---|---|---|
-| Q1 | Crop menu items pimg has that we have not built: *Crop to a size*, *Straighten*, *Split into pieces* in the image menu. Build them, or list them here as "not in scope"? | 01a2b681 · 12-29 (agent question, unanswered) |
-| Q2 | pimg's top bar has a natural-language command box ("Tell Pimg.app what to do…"). Copy it, or list it as a deviation? | pimg home page, 2026-12-29 snapshot |
-| Q3 | pimg's left toolbar has a "New" badge on AI. Copy it? | pimg home page, 2026-12-29 snapshot |
+| Q1 | Image menu rows *Crop to a size (Instagram, passport…)*, *Straighten (fix perspective)…*, *Split into pieces* › (six layouts). *Passport photo sheet (4 × 6, A4)…* sits in the same menu and was never a deviation, so it is 1:1 too | `spec/menu.md` MENU-02, MENU-07; the dialogs behind the rows are specced in batch 2 |
+| Q2 | Top-bar natural-language command box ("Tell Pimg.app what to do…") | batch 2 (top bar). Runs on our backend (D6); needs a model call per command, so its cost is listed when the spec is written |
+| Q3 | "New" badge on the left toolbar's AI button | batch 2 (left toolbar) |
