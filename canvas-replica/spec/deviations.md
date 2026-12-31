@@ -1,6 +1,6 @@
 # Intentional deviations from pimg.app
 
-**Status: CONFIRMED by dong peng on DONG-62, 2026-12-31** (D1-D6 accepted unchanged; Q1-Q3 answered "build it", so they are 1:1 items, not deviations; D7 added from REG-090).
+**Status: CONFIRMED by dong peng on DONG-62, 2026-12-31** (D1-D6 accepted unchanged; Q1-Q3 answered "build it", so they are 1:1 items, not deviations. A proposed D7 "deleting a board deletes its pictures" was rejected: board delete follows pimg, see REG-090).
 
 Everything not listed here is copied 1:1 from pimg.app (source snapshot in `spec/README.md`). If the original has
 something that is not built yet, or the draft has something the original does not, and neither appears on this list,
@@ -15,7 +15,6 @@ it is a defect. Agents do not add features. Anything new goes onto this list fir
 | D5 | Language | Multi-language (en / zh / ja / ko) | **English only** UI. No Chinese text anywhere in the UI | standing rule on DONG-62 | DONG-62 description |
 | D6 | Backend | pimg's own API | **Our own backend (Kie)** for AI; credits/pricing are ours. UI flows copy pimg | standing rule | DONG-62 description |
 
-| D7 | Delete board | Deletes the board only; the pictures on it stay (toast `Board removed (the pictures on it stay)…`) | Deleting a board **also deletes the pictures on it**. Ctrl+Z restores board and pictures together. See `spec/board.md` BOARD-16, REG-090 | 12-27 | 01a2b681 · 12-27 |
 
 ## Decided: copy 1:1 from pimg (formerly open questions)
 

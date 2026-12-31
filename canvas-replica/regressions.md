@@ -101,7 +101,7 @@ every future round must pass, and each line maps to at least one Playwright case
 | REG-087 | crop | Crop in progress, move the image | Crop box and sliders move with the image | ×1 | 01a2b681 · 12-27 | 1 |
 | REG-088 | ai | Local cutout result | Original kept; result placed to its right | ×1 | 01a2b681 · 12-27 | 2 |
 | REG-089 | menu | Tap a menu item that "does nothing" | Every visible menu item does something | ×1 | 01a2b681 · 12-27 | 1 |
-| REG-090 | board | Delete a board | Board and everything on it deleted | ×1 | 01a2b681 · 12-27 | 1 |
+| REG-090 | board | Delete a board that has a picture on it | Board deleted, **pictures on it stay** (1:1 with pimg). Changed on 12-31: dong peng first asked for the pictures to go too (12-27), then chose pimg's behaviour | ×1 | 01a2b681 · 12-27; DONG-62 · 12-31 | 1 |
 | REG-091 | panel | Phone, scroll the panel | Section titles do not float over content after scrolling | ×1 | 01a2b681 · 12-27 | 2 |
 | REG-092 | panel | Button fully visible | No clipped button | ×1 | 01a2b681 · 12-27 | 2 |
 | REG-093 | crop | Drag slider thumb to the ends | Thumb never leaves the track (both ends, left end too) | ×2 | 01a2b681 · 12-28; 01a2b681 · 12-29 | 1 |

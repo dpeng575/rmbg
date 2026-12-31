@@ -381,9 +381,8 @@ test('[BOARD-16] Delete board: board disappears, toast, undo brings it back', as
   expect(recordConsole(gate(errors)), 'console errors').toEqual([]);
 });
 
-test('[BOARD-16][REG-090] deleting a board deletes everything on it', async ({ page }, testInfo) => {
-  // dong peng (01a2b681 · 12-27) asks for this; pimg itself keeps the pictures ("Board removed (the pictures on it stay)").
-  test.fail(SUT === 'pimg', 'pimg keeps the pictures (L2905-L2910); REG-090 asks for them to go with the board');
+test('[BOARD-16][REG-090] deleting a board keeps the pictures that were on it', async ({ page }, testInfo) => {
+  // 1:1 with pimg ("Board removed (the pictures on it stay)", L2905-L2910). dong peng chose this on 12-31 over his 12-27 ask.
   const { errors } = await boardWithImage(page, testInfo);
   expect(redMarkers(await grab(page)).length).toBe(1);
   await pressEl(page, testInfo, page.locator(Q.dockDel));
@@ -391,7 +390,7 @@ test('[BOARD-16][REG-090] deleting a board deletes everything on it', async ({ p
   await page.waitForTimeout(600);
   const p = await grab(page);
   expect(frameOf(p), 'board gone').toBeNull();
-  expect(redMarkers(p).length, 'picture that was on the board is gone too').toBe(0);
+  expect(redMarkers(p).length, 'picture that was on the board stays').toBe(1);
   expect(blob(p, isDark), 'picture that was not on the board stays').not.toBeNull();
   expect(recordConsole(gate(errors)), 'console errors').toEqual([]);
 });
